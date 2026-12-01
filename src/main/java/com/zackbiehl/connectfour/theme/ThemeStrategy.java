@@ -15,4 +15,8 @@ public interface ThemeStrategy {
     Color getPlayerOneColor();
 
     Color getPlayerTwoColor();
+    
+    Color getGhostColor();
+
+    Color getGhostHighlightColor();
 }

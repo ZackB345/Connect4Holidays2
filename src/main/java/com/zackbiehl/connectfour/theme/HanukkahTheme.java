@@ -17,4 +17,14 @@ public class HanukkahTheme implements ThemeStrategy {
     public Color getPlayerTwoColor() {
         return Color.WHITE;
     }
+
+    @Override
+    public Color getGhostColor() {
+        return new Color(100, 100, 100, 100);
+    }
+
+    @Override
+    public Color getGhostHighlightColor() {
+        return new Color(40, 110, 200, 180);
+    }
 }

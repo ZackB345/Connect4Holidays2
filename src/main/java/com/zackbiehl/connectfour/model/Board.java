@@ -33,7 +33,43 @@ public class Board {
         return grid[ROWS - 1][column] != Piece.EMPTY;
     }
 
+    public boolean isFull() {
+        for (int column = 0; column < COLUMNS; column++) {
+            if (!isColumnFull(column)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public Piece getPiece(int row, int column) {
         return grid[row][column];
     }
+
+    public boolean hasWon(int row, int column, Piece piece) {
+        return countLine(row, column, 0, 1, piece) >= 4
+            || countLine(row, column, 1, 0, piece) >= 4
+            || countLine(row, column, 1, 1, piece) >= 4
+            || countLine(row, column, 1, -1, piece) >= 4;
+    }
+
+    private int countLine(int row, int column, int dRow, int dCol, Piece piece) {
+        int count = 1;
+        count += countDirection(row, column, dRow, dCol, piece);
+        count += countDirection(row, column, -dRow, -dCol, piece);
+        return count;
+    }
+
+    private int countDirection(int row, int column, int dRow, int dCol, Piece piece) {
+        int count = 0;
+        int r = row + dRow;
+        int c = column + dCol;
+        while (r >= 0 && r < ROWS && c >= 0 && c < COLUMNS && grid[r][c] == piece) {
+            count++;
+            r += dRow;
+            c += dCol;
+        }
+        return count;
+    }
+
 }

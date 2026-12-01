@@ -17,4 +17,14 @@ public class ChristmasTheme implements ThemeStrategy {
     public Color getPlayerTwoColor() {
         return Color.GREEN;
     }
+
+    @Override
+    public Color getGhostColor() {
+        return new Color(100, 100, 100, 100);
+    }
+
+    @Override
+    public Color getGhostHighlightColor() {
+        return new Color(40, 150, 70, 180);
+    }
 }

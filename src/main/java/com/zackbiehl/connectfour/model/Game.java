@@ -11,7 +11,50 @@ import java.util.List;
  */
 public class Game {
     private final Board board;
+    private Piece currentPlayer = Piece.PLAYER_ONE;
+    private Piece winner = Piece.EMPTY;
+    private boolean draw = false;
+    
     private final List<GameObserver> observers = new ArrayList<>();
+
+    // STATE PATTERN BEGINNING
+    private GameState state = new PlayingState();
+
+    private interface GameState {
+        void play(int column);
+    }
+
+
+    private class PlayingState implements GameState {
+        public void play(int column) {
+            Piece playedPiece = currentPlayer;
+            int row = board.drop(column, playedPiece);
+
+            if (board.hasWon(row, column, playedPiece)) {
+                winner = playedPiece;
+                state = new GameOverState();
+            } else if(board.isFull()){
+                draw = true;
+                state = new GameOverState();
+            }else if (currentPlayer == Piece.PLAYER_ONE) {
+                currentPlayer = Piece.PLAYER_TWO;
+            } else {
+                currentPlayer = Piece.PLAYER_ONE;
+            }
+
+            for (GameObserver observer : observers) {
+                observer.onMoveMade(row, column, playedPiece);
+            }
+        }
+    }
+
+    private class GameOverState implements GameState {
+        @Override
+        public void play(int column) {
+            throw new IllegalStateException("The game is over.");
+        }
+    }
+    // STATE PATTERN END
 
     public Game(Board board) {
         this.board = board;
@@ -21,10 +64,17 @@ public class Game {
         observers.add(observer);
     }
 
-    public void play(int column, Piece piece) {
-        int row = board.drop(column, piece);
-        for (GameObserver observer : observers) {
-            observer.onMoveMade(row, column, piece);
-        }
+        public Piece getWinner() {
+        return winner;
     }
+
+    public boolean isDraw() {
+        return draw;
+    }
+
+    public void play(int column) {
+        state.play(column);
+    }
+
+
 }
