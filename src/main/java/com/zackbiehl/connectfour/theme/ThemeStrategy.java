@@ -1,7 +1,9 @@
 package com.zackbiehl.connectfour.theme;
 
 import java.awt.Color;
-
+import java.util.List;
+import java.util.Optional;
+import java.awt.image.BufferedImage;
 /**
  * PATTERN: Strategy.
  *
@@ -19,4 +21,28 @@ public interface ThemeStrategy {
     Color getGhostColor();
 
     Color getGhostHighlightColor();
+
+    default Optional<String> getBackgroundImage() {
+        return Optional.empty();
+    }
+
+    record Decoration(
+            String path,
+            double height,
+            double boardPosition,
+            int offsetX,
+            boolean ceiling,
+            boolean twoSides,
+            int offsetY,
+            boolean bottom
+    ) {}
+
+    default List<Decoration> getDecorations() {
+        return List.of();
+    }
+
+    default BufferedImage colorLights(BufferedImage image) {
+        return image;
+    }
+
 }

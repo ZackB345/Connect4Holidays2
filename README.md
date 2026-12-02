@@ -6,7 +6,7 @@
 
 ## Project status
 
-Early snapshot. Working so far: the board (placing pieces, stacking, rejecting full or invalid columns), a `Game` class that notifies observers, and two holiday themes. Not built yet: win detection, turn order, the theme factory logic, and the playable Swing interface (only a placeholder window exists).
+Fully complete and implemnted, the only thing that could use polish is the main menu
 
 ## Running the tests and the app
 

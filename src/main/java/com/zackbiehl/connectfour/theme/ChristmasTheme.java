@@ -1,6 +1,8 @@
 package com.zackbiehl.connectfour.theme;
 
 import java.awt.Color;
+import java.util.List;
+import java.util.Optional;
 
 public class ChristmasTheme implements ThemeStrategy {
     @Override
@@ -26,5 +28,23 @@ public class ChristmasTheme implements ThemeStrategy {
     @Override
     public Color getGhostHighlightColor() {
         return new Color(40, 150, 70, 180);
+    }
+
+    @Override
+    public Optional<String> getBackgroundImage() {
+        return Optional.of("images/background.png");
+    }
+
+    @Override
+    public List<Decoration> getDecorations() {
+        return List.of(
+                new Decoration("images/table1.png", 0.75, 0.5, 0, false, false, 50,true),
+                new Decoration("images/Tree.png", 0.95, 0.0, -220, false,false, 0,false),
+                
+                new Decoration("images/lights3.png", 0.50, 0.5, 0, true,true, 0,false),
+                new Decoration("images/mistleToe.png", 0.35, 0.5, 0, true,false,0,false)
+                
+                    
+        );
     }
 }
