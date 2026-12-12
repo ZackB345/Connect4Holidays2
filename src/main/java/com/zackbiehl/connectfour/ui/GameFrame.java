@@ -31,13 +31,19 @@ public final class GameFrame {
         ThemeStrategy.Decoration settings,
         BufferedImage image
     ) {}
+    /// Pattern 1: Abstract Factory start
+    // The selected factory is injected, so this frame does not choose a holiday.
     public GameFrame(ThemeFactory factory) {
+        // Pattern 1: Abstract Factory end
         frame = new JFrame("Connect Four: Holiday Edition");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(900, 750);
         frame.setLocationRelativeTo(null);
 
+        /// Pattern 1: Abstract Factory start
+        // Ask the factory for a theme through the product interface.
         ThemeStrategy theme = factory.createTheme();
+        // Pattern 1: Abstract Factory end
         JLabel title = new JLabel(
                 "Connect 4 " + theme.getName(),
                 SwingConstants.CENTER
@@ -54,12 +60,15 @@ public final class GameFrame {
         Board gameBoard = new Board();
         Game game = new Game(gameBoard);
 
+        /// Pattern 1: Abstract Factory start
+        // The same factory supplies the matching board style.
         BoardPanel board = new BoardPanel(
                 factory.createBoardStyle().getBoardColor(),
                 theme,
                 gameBoard,
                 game
         );
+        // Pattern 1: Abstract Factory end
         board.setOpaque(false);
 
         Optional<BufferedImage> roomImage = theme.getBackgroundImage().map(this::loadImage);
@@ -113,7 +122,10 @@ public final class GameFrame {
             }
         };
 
+        /// Pattern 1: Abstract Factory start
+        // The background uses the selected factory's board style too.
         background.setBackground(factory.createBoardStyle().getBoardColor());
+        // Pattern 1: Abstract Factory end
         heading.setBackground(background.getBackground());
 
         JButton playAgain = new JButton("Play Again");
@@ -136,6 +148,8 @@ public final class GameFrame {
 
         frame.add(buttons, BorderLayout.SOUTH);
 
+        /// Pattern 3: Observer start
+        // This observer updates the result and buttons after Game reports a move.
         game.addObserver((row, column, piece) -> {
             if (game.getWinner() == Piece.PLAYER_ONE) {
                 result.setText("Player 1 wins!");
@@ -149,6 +163,7 @@ public final class GameFrame {
                 buttons.setVisible(true);
             }
         });
+        // Pattern 3: Observer end
 
         GridBagConstraints position = new GridBagConstraints();
         position.weighty = 1;

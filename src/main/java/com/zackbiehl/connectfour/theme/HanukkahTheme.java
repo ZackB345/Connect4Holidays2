@@ -7,12 +7,14 @@ import java.util.Optional;
 
 import com.zackbiehl.connectfour.theme.ThemeStrategy.Decoration;
 
+/// Pattern 2: Strategy start
+// HanukkahTheme is another strategy using the same interface, with its own
+// colors, background, decorations, and light coloring.
 public class HanukkahTheme implements ThemeStrategy {
     @Override
     public String getName() {
         return "Hanukkah";
     }
-
     @Override
     public Color getPlayerOneColor() {
         return Color.BLUE;
@@ -68,3 +70,4 @@ public class HanukkahTheme implements ThemeStrategy {
         return image;
     }
 }
+// Pattern 2: Strategy end

@@ -1,5 +1,10 @@
 plugins {
     application
+    jacoco
+}
+
+jacoco {
+    toolVersion = "0.8.14"
 }
 
 repositories {
@@ -24,4 +29,13 @@ application {
 
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        html.required = true
+        xml.required = true
+    }
 }

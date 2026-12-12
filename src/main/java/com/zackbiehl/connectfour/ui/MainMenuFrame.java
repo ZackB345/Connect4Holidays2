@@ -12,7 +12,10 @@ import javax.swing.JRadioButton;
 
 public final class MainMenuFrame {
     private final JFrame frame;
+    /// Pattern 1: Abstract Factory start
+    // The menu holds the factory by its interface, allowing either holiday factory.
     private ThemeFactory themeFactory = new ChristmasThemeFactory();
+    // Pattern 1: Abstract Factory end
 
     public MainMenuFrame() {
         frame = new JFrame("Connect Four: Holiday Edition");
@@ -27,6 +30,8 @@ public final class MainMenuFrame {
         themes.add(christmas);
         themes.add(hanukkah);
 
+        /// Pattern 1: Abstract Factory start
+            // Select a concrete factory and pass it to the game to create matching products.
         christmas.addActionListener(e -> themeFactory = new ChristmasThemeFactory());
         hanukkah.addActionListener(e -> themeFactory = new HanukkahThemeFactory());
 
@@ -35,6 +40,7 @@ public final class MainMenuFrame {
             new GameFrame(themeFactory).display();
             frame.dispose();
         });
+        // Pattern 1: Abstract Factory end
 
         JPanel content = new JPanel();
         content.add(christmas);

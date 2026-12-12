@@ -17,6 +17,10 @@ Uses Gradle through the included wrapper, so nothing needs to be installed excep
 .\gradlew.bat run
 ```
 
+Running the tests also generates a JaCoCo report at
+`build/reports/jacoco/test/html/index.html`. The report shows method coverage
+for the model package and for the project as a whole.
+
 ## Source layout
 
 ```text
@@ -38,20 +42,23 @@ src/test/java/com/zackbiehl/connectfour/
 
 ## Design patterns
 
-1. **Strategy**
+1. **Abstract Factory**
+   - **Where:** `ThemeFactory`, `ChristmasThemeFactory`, and `HanukkahThemeFactory` in the `theme` package.
+   - **How:** Each concrete factory creates a matching `ThemeStrategy` and `BoardStyle`. The menu passes the selected factory to `GameFrame`, which creates the matching products through the factory interface.
+2. **Strategy**
    - **Where:** `theme` package. `ThemeStrategy` is implemented by `ChristmasTheme` and `HanukkahTheme`.
    - **How:** The UI only talks to `ThemeStrategy` and never checks which holiday was chosen, so themes are used polymorphically with no if/else branching.
-2. **Factory**
-   - **Where:** `ThemeFactory` in the `theme` package, used by the main menu.
-   - **How:** The menu passes a `ThemeId` to `create()`, which returns the matching `ThemeStrategy`. Only the factory knows the concrete theme classes, so the UI and game depend only on the interface. (Logic still to come.)
 3. **Observer**
-   - **Where:** `model` package. `Game` is the subject and `GameObserver` is the interface; the Swing board and status display will be the observers.
+   - **Where:** `model` package. `Game` is the subject and `GameObserver` is the interface; the Swing board and status display register observers.
    - **How:** Observers register with `Game` and are told after every move, so the UI can redraw without the model knowing anything about Swing.
+4. **State**
+   - **Where:** `Game`, in its `GameState`, `PlayingState`, and `GameOverState` types.
+   - **How:** `Game.play()` delegates to the current state. Playing accepts moves and changes to game-over state after a win or draw; game-over rejects further moves.
 
 ## Other OO principles
 
 - **Dependency injection:** `Game` receives its `Board` through its constructor.
-- **Coding to abstractions:** `Game` depends on `GameObserver`; UI code will depend on `ThemeStrategy`.
+- **Coding to abstractions:** `Game` depends on `GameObserver`; UI code depends on `ThemeStrategy` and `ThemeFactory`.
 - **Polymorphism:** both themes are used through the `ThemeStrategy` interface.
 
 ## Planned tests

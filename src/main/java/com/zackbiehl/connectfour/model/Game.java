@@ -15,9 +15,14 @@ public class Game {
     private Piece winner = Piece.EMPTY;
     private boolean draw = false;
     
+    /// Pattern 3: Observer start
+    // Game is the subject; it keeps a list of observers to notify about moves.
     private final List<GameObserver> observers = new ArrayList<>();
+    // Pattern 3: Observer end
 
-    // STATE PATTERN BEGINNING
+    /// Pattern 4: State start
+    // Game delegates move behavior to its current state. PlayingState accepts
+    // moves; GameOverState rejects them. A win or draw changes the state.
     private GameState state = new PlayingState();
 
     private interface GameState {
@@ -42,9 +47,12 @@ public class Game {
                 currentPlayer = Piece.PLAYER_ONE;
             }
 
+            /// Pattern 3: Observer start
+            // Notify every registered observer after the move and state update.
             for (GameObserver observer : observers) {
                 observer.onMoveMade(row, column, playedPiece);
             }
+            // Pattern 3: Observer end
         }
     }
 
@@ -54,17 +62,20 @@ public class Game {
             throw new IllegalStateException("The game is over.");
         }
     }
-    // STATE PATTERN END
+    // Pattern 4: State end
 
     public Game(Board board) {
         this.board = board;
     }
 
+    /// Pattern 3: Observer start
+    // UI components subscribe through the observer interface, not a Swing type.
     public void addObserver(GameObserver observer) {
         observers.add(observer);
     }
+    // Pattern 3: Observer end
 
-        public Piece getWinner() {
+    public Piece getWinner() {
         return winner;
     }
 
@@ -72,9 +83,12 @@ public class Game {
         return draw;
     }
 
+    /// Pattern 4: State start
+    // The active state decides what playing a move means at this point.
     public void play(int column) {
         state.play(column);
     }
+    // Pattern 4: State end
 
 
 }

@@ -4,12 +4,14 @@ import java.awt.Color;
 import java.util.List;
 import java.util.Optional;
 
+/// Pattern 2: Strategy start
+// ChristmasTheme is one concrete strategy: it supplies Christmas colors,
+// background, and decorations through the ThemeStrategy interface.
 public class ChristmasTheme implements ThemeStrategy {
     @Override
     public String getName() {
         return "Christmas";
     }
-
     @Override
     public Color getPlayerOneColor() {
         return Color.RED;
@@ -48,3 +50,4 @@ public class ChristmasTheme implements ThemeStrategy {
         );
     }
 }
+// Pattern 2: Strategy end

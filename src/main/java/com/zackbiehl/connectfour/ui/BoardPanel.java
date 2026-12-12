@@ -33,7 +33,10 @@ public class BoardPanel extends JPanel {
         this.theme = theme;
         this.board = board;
         this.game = game;
+        /// Pattern 3: Observer start
+        // Register an observer that repaints the board whenever Game reports a move.
         game.addObserver((row, column, piece) -> repaint());
+        // Pattern 3: Observer end
         setBackground(holeColor);
 
         setPreferredSize(new Dimension(
